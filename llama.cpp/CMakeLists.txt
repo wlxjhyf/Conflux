@@ -1,0 +1,5 @@
+include(cmake/common.cmake)
+set(LLAMA_INSTALL_VERSION 0.0.0)
+set(LLAMA_ALL_WARNINGS ON)
+add_subdirectory(src)
+add_subdirectory(examples/simple)

@@ -1,0 +1,24 @@
+cmake_minimum_required(VERSION 3.24)
+project(Conflux LANGUAGES C CXX)
+
+if(NOT CMAKE_CONFIGURATION_TYPES AND NOT CMAKE_BUILD_TYPE)
+    set(CMAKE_BUILD_TYPE Release CACHE STRING "Build type" FORCE)
+endif()
+
+set(CMAKE_CUDA_ARCHITECTURES 89 CACHE STRING "CUDA architectures")
+enable_language(CUDA)
+find_package(CUDAToolkit 12.8 REQUIRED)
+set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+set(CONFLUX_SOURCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/conflux")
+
+set(BUILD_SHARED_LIBS ON)
+set(GGML_LLAMAFILE_DEFAULT ON)
+set(GGML_CUDA_GRAPHS_DEFAULT ON)
+set(GGML_CUDA ON)
+set(LLAMA_CONFLUX_FULL ON)
+set(LLAMA_CONFLUX_ATTN ON)
+
+add_subdirectory(llama.cpp/ggml)
+add_subdirectory(conflux)
+add_subdirectory(llama.cpp)

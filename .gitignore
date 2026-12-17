@@ -1,0 +1,7 @@
+/build/
+/build-*/
+__pycache__/
+*.pyc
+*.gguf
+*.cubin
+*.cubin.cfg
