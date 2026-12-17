@@ -13,16 +13,9 @@ Conflux is a CPU–GPU inference runtime integrated into `llama.cpp`. It divides
 
 ## Double-ended claiming and data transfer
 
-The GPU claims blocks from the front of the range. CPU workers claim blocks from the back. Each claim shrinks the unassigned range until the two ends meet.
+The GPU claims blocks from the left, advancing `front`. CPU workers claim blocks from the right, moving `back` toward `front`. When the two boundaries meet, every block has been assigned.
 
-```text
-                   front              back
-                     |                  |
-       +-------------+------------------+-------------+
-       | GPU prefix  |    unclaimed     | CPU suffix  |
-       +-------------+------------------+-------------+
-                     ---->          <----
-```
+![The GPU advances the front to the right and the CPU moves the back to the left, shrinking the unclaimed range between them.](docs/double-ended-claiming.svg)
 
 The **computation boundary** records how much work each processor claimed. **Data placement** tracks where the corresponding weights and KV pages reside. Conflux uses the most recent boundary to guide prefetching for later layers. When the boundary shifts, either processor can reuse a local replica.
 

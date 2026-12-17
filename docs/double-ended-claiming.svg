@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 164" width="800" height="164" role="img" aria-labelledby="title description">
+  <title id="title">Double-ended block claiming</title>
+  <desc id="description">The GPU claims a prefix from the left. The CPU claims a suffix from the right. The front and back boundaries move toward each other as the unclaimed range shrinks.</desc>
+  <rect x="1" y="1" width="798" height="162" rx="14" fill="#f8fafc" stroke="#d8e0eb" stroke-width="2"/>
+  <g stroke-width="1.5">
+    <g fill="#c5eee5" stroke="#168473">
+      <rect x="31" y="60" width="56" height="44" rx="6"/>
+      <rect x="93" y="60" width="56" height="44" rx="6"/>
+      <rect x="155" y="60" width="56" height="44" rx="6"/>
+      <rect x="217" y="60" width="56" height="44" rx="6"/>
+      <rect x="279" y="60" width="56" height="44" rx="6"/>
+    </g>
+    <g fill="#fff" stroke="#94a3b8" stroke-dasharray="5 3">
+      <rect x="341" y="60" width="56" height="44" rx="6"/>
+      <rect x="403" y="60" width="56" height="44" rx="6"/>
+      <rect x="465" y="60" width="56" height="44" rx="6"/>
+      <rect x="527" y="60" width="56" height="44" rx="6"/>
+    </g>
+    <g fill="#d9e6ff" stroke="#426dd2">
+      <rect x="589" y="60" width="56" height="44" rx="6"/>
+      <rect x="651" y="60" width="56" height="44" rx="6"/>
+      <rect x="713" y="60" width="56" height="44" rx="6"/>
+    </g>
+  </g>
+  <g fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M338 110V35H430 M420 26L430 35L420 44" stroke="#086857"/>
+    <path d="M586 110V35H494 M504 26L494 35L504 44" stroke="#2755b1"/>
+  </g>
+  <g font-family="DejaVu Sans, Arial, sans-serif" font-size="22" font-weight="bold" text-anchor="middle">
+    <text x="183" y="139" fill="#086857">GPU prefix</text>
+    <text x="462" y="139" fill="#425166">Unclaimed</text>
+    <text x="679" y="139" fill="#2755b1">CPU suffix</text>
+    <g font-family="DejaVu Sans Mono, monospace" font-size="21">
+      <text x="320" y="42" text-anchor="end" fill="#086857">front</text>
+      <text x="604" y="42" text-anchor="start" fill="#2755b1">back</text>
+    </g>
+  </g>
+</svg>
